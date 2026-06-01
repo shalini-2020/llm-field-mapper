@@ -1,0 +1,34 @@
+# LLM Field Mapper Configuration
+
+bedrock:
+  model_id: anthropic.claude-sonnet-4-5
+  embedding_model_id: amazon.titan-embed-text-v1
+  region: us-east-1
+  max_tokens: 4096
+  temperature: 0.0  # Deterministic for mapping tasks
+
+opensearch:
+  endpoint: https://your-domain.us-east-1.es.amazonaws.com
+  index_name: field-mapping-index
+  embedding_dim: 1536
+  hybrid_search_weight: 0.7  # 0.7 semantic, 0.3 keyword
+
+confidence:
+  high_threshold: 0.85
+  medium_threshold: 0.65
+  # Mappings below medium_threshold routed to human review queue
+
+s3:
+  bucket: your-mapping-output-bucket
+  prefix: field-mappings/
+  raw_extractions_prefix: extractions/
+
+database:
+  type: dynamodb  # or postgresql
+  table_name: field_mapping_jobs
+
+output:
+  excel_filename: field_mapping_output.xlsx
+  include_rationale: true
+  include_confidence: true
+  include_data_lineage: true

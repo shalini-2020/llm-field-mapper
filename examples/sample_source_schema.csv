@@ -1,0 +1,5 @@
+field_name,data_type,description,constraints
+ACCT-BAL-AMT-CUR,numeric,Current account balance amount,"15,2"
+CUST-DOB-DT,date,Customer date of birth,YYYY-MM-DD
+TXN-AMT-CR,numeric,Credit transaction amount,"15,2"
+ACCT-STAT-CD,string,Account status code,2 char

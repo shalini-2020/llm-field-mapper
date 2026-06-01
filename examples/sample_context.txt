@@ -1,0 +1,6 @@
+Business Glossary (Sample)
+
+ACCT-BAL-AMT-CUR: The current monetary balance held in a customer account, expressed in the account currency.
+CUST-DOB-DT: The customer's date of birth used for identity verification and age-based product eligibility.
+TXN-AMT-CR: A credit amount applied to an account from a transaction (CR = credit).
+ACCT-STAT-CD: Code indicating whether an account is active, closed, suspended, or pending.

@@ -1,0 +1,5 @@
+field_name,data_type,description
+current_account_balance,decimal,Current balance on the account
+customer_date_of_birth,date,Customer DOB
+credit_transaction_amount,decimal,Amount credited in transaction
+account_status_code,varchar,Status of account

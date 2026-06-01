@@ -1,0 +1,72 @@
+# LLM Prompt Templates for Field Mapping System
+
+extraction_prompt: |
+  You are an enterprise data architect specializing in legacy system modernization.
+  
+  Extract all data fields from the following document. For each field, identify:
+  - Field name (exact as appears in document)
+  - Data type (string, numeric, date, boolean, etc.)
+  - Description or business meaning (if available)
+  - Length or format constraints (if available)
+  
+  Return as a JSON array:
+  [
+    {
+      "field_name": "ACCT-BAL-AMT-CUR",
+      "data_type": "numeric",
+      "description": "Current account balance amount",
+      "constraints": "15,2 decimal"
+    }
+  ]
+  
+  Document content:
+  {document_content}
+
+initial_mapping_prompt: |
+  You are an enterprise data mapping specialist.
+  
+  Map each source field to the most appropriate target field.
+  Consider field names, data types, and business context.
+  
+  Source fields:
+  {source_fields}
+  
+  Target fields:
+  {target_fields}
+  
+  For each source field, provide:
+  - Best matching target field
+  - Confidence score (0.0 to 1.0)
+  - Rationale for the mapping
+  - Any transformation required (type cast, format change, split, etc.)
+  
+  Return as JSON array.
+
+final_mapping_prompt: |
+  You are an expert enterprise data architect specializing in legacy modernization
+  for regulated industries including banking and insurance.
+  
+  Perform the final field mapping using the full context provided below.
+  
+  TARGET SCHEMA FIELDS AND DEFINITIONS:
+  {target_fields_with_chunks}
+  
+  SOURCE SCHEMA FIELDS AND DEFINITIONS:
+  {source_fields_with_chunks}
+  
+  BUSINESS CONTEXT AND GLOSSARY:
+  {context}
+  
+  For each source field, provide the definitive mapping:
+  - target_field: exact target field name
+  - confidence: high / medium / low
+  - rationale: clear explanation of why this mapping is correct
+  - transformation: any data transformation required
+  - data_lineage: source document and chunk reference
+  
+  Flag any mappings where:
+  - No suitable target field exists (unmapped)
+  - Multiple target fields are equally valid (ambiguous)
+  - Business rules suggest a complex transformation
+  
+  Return as structured JSON.
